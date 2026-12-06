@@ -251,8 +251,12 @@
         if (window.__tagsLoaded) return;
         window.__tagsLoaded = true;
         [
-          "https://www.googletagmanager.com/gtm.js?id=GTM-TN3SM66Q",
-          "https://www.googletagmanager.com/gtag/js?id=AW-18357382437",
+          // Google tag gateway (middleware.ts): first-party, served from our
+          // own domain. Rollback = the two googletagmanager.com URLs:
+          // https://www.googletagmanager.com/gtm.js?id=GTM-TN3SM66Q
+          // https://www.googletagmanager.com/gtag/js?id=AW-18357382437
+          "/metrics?id=GTM-TN3SM66Q",
+          "/adsmetrics?id=AW-18357382437",
           "https://connect.facebook.net/en_US/fbevents.js"
         ].forEach(function (src) {
           var s = document.createElement("script");
