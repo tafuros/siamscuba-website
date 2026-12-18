@@ -6,7 +6,7 @@ import type { Language } from "@/i18n/translations";
 // visitor to a dedicated scuba lander. There are no WhatsApp exits any more:
 // the gate qualifies, the landers convert.
 export type GateAction =
-  | { type: "enter-site"; section?: "courses-advanced" }
+  | { type: "enter-site"; section?: "courses-advanced" | "courses-basic" }
   | { type: "navigate"; path: string };
 
 // Which levels actually need the location question. A total beginner only ever
@@ -30,8 +30,6 @@ const SAIL_ROCK_LANGS: readonly Language[] = ["es", "he"];
 const CONSERVATION_LANGS: readonly Language[] = ["he", "es", "fr"];
 // /go-pro shipped with all four twins, same as conservation.
 const GO_PRO_LANGS: readonly Language[] = ["he", "es", "fr"];
-// "Try diving or Open Water?" ships in all four (2026-10-04).
-const START_LANGS: readonly Language[] = ["he", "es", "fr"];
 
 /**
  * level (+ location) -> where the visitor lands.
@@ -91,12 +89,10 @@ export function resolveAction(
   // (whose first row is beginner courses a certified diver has already done).
   if (level === "training") return { type: "enter-site", section: "courses-advanced" };
 
-  // Complete beginner -> the try-dive vs Open Water comparison (Ben 2026-10-04).
-  // It was the gate's most popular answer and used to close onto the generic
-  // homepage, where 70% of visitors never scroll past the first screen.
-  if (level === "beginner") {
-    return { type: "navigate", path: localized("/discover-scuba-vs-open-water", lang, START_LANGS) };
-  }
+  // Complete beginner -> the homepage, scrolled straight to the beginner course
+  // row (Ben 2026-12-18). Replaces the 2026-10-04 route to the try-dive vs Open
+  // Water comparison page, which stays live and linked, just not from the gate.
+  if (level === "beginner") return { type: "enter-site", section: "courses-basic" };
 
   return { type: "enter-site" };
 }

@@ -173,24 +173,18 @@ const EntryGate = () => {
   // navigate lands on an empty Suspense.
   useEffect(() => {
     if (state.step !== "level") return;
-    // "Complete beginner" also commits from this step (to the try-dive vs Open
-    // Water page, 2026-10-04), so its chunk is warmed here too.
     switch (language) {
       case "he":
         import("@/pages/ConservationHePage").catch(() => {});
-        import("@/pages/StartDivingHePage").catch(() => {});
         break;
       case "es":
         import("@/pages/ConservationEsPage").catch(() => {});
-        import("@/pages/StartDivingEsPage").catch(() => {});
         break;
       case "fr":
         import("@/pages/ConservationFrPage").catch(() => {});
-        import("@/pages/StartDivingFrPage").catch(() => {});
         break;
       default:
         import("@/pages/ConservationPage").catch(() => {});
-        import("@/pages/StartDivingEnPage").catch(() => {});
     }
   }, [state.step, language]);
 
@@ -315,11 +309,19 @@ const EntryGate = () => {
     if (action.section) {
       const id = action.section;
       // Wait for the close to release the body scroll lock before scrolling. If
-      // the gate was reopened on a page without the section, go to the homepage's.
-      window.setTimeout(() => {
+      // the gate was reopened on a page without the section, go to the homepage
+      // in the visitor's language (/he and /es are homepages) and scroll once the
+      // course rows have mounted - nothing on the site scrolls to a #hash itself.
+      const scrollWhenReady = (triesLeft: number) => {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        else navigate(`/#${id}`);
+        else if (triesLeft > 0) window.setTimeout(() => scrollWhenReady(triesLeft - 1), 100);
+      };
+      window.setTimeout(() => {
+        if (document.getElementById(id)) return scrollWhenReady(0);
+        const home = language === "he" || language === "es" ? `/${language}` : "/";
+        navigate(`${home}#${id}`);
+        scrollWhenReady(40);
       }, 80);
     }
   };
