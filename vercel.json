@@ -111,11 +111,6 @@
       "permanent": true
     },
     {
-      "source": "/nemo",
-      "destination": "https://wa.me/66825068898?text=Hi%20Nemo!%20%F0%9F%A4%BF%0AI'd%20love%20to%20hear%20about%20your%20dive%20courses%20and%20trips",
-      "permanent": false
-    },
-    {
       "source": "/kokhav-rishon-cover.jpg",
       "destination": "/blog/open-water-course-koh-tao.jpg",
       "permanent": true
